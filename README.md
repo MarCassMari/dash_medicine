@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dash Medicine
 
-## Getting Started
+Base de uma aplicação para clínicas, com autenticação, cadastro de clínica e uma prévia de orientação com IA no dashboard.
 
-First, run the development server:
+## Estado da funcionalidade de IA
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+A aba **Orientação com IA** é apenas um protótipo. Não há provedor de IA, análise de sintomas, diagnóstico ou prescrição. Use somente exemplos fictícios: o campo não verifica se os dados são reais. Seu conteúdo permanece temporariamente no estado da página, não é enviado nem salvo pela aplicação e é perdido ao recarregar a página. Não utilize dados reais de pacientes.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A futura integração exigirá definir o serviço e avaliar segurança, privacidade e tratamento de dados de saúde. Qualquer orientação gerada deverá ser informativa e não substituir avaliação, diagnóstico ou prescrição de profissional habilitado.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Executar localmente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Instale as dependências com `npm ci`.
+2. Configure localmente a variável `DATABASE_URL` para um banco PostgreSQL e as variáveis de configuração do Better Auth, incluindo `BETTER_AUTH_SECRET` e `BETTER_AUTH_URL`. O Drizzle carrega o arquivo de ambiente `.env` na raiz do projeto. Mantenha credenciais nesse arquivo local ignorado pelo Git, nunca neste documento.
+3. Após revisar as migrações e fazer backup de qualquer banco existente, aplique-as com `npx drizzle-kit migrate`.
+4. Inicie o servidor com `npm run dev` e acesse `http://localhost:3000/authentication`.
+5. Cadastre uma conta e uma clínica para acessar o dashboard e a aba de prévia.
 
-## Learn More
+## Verificações
 
-To learn more about Next.js, take a look at the following resources:
+- `npm test`: testes de validação de clínica, relações de agendamentos e renderização inicial do dashboard, sem conexão com banco.
+- `npm run lint`: análise estática.
+- `npx tsc --noEmit`: verificação de tipos.
+- `npm run build`: compilação de produção.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O login com Google e os cadastros de médicos, pacientes e agendamentos ainda não estão implementados. A criação de clínica e a autenticação precisam de PostgreSQL configurado para testes completos.
