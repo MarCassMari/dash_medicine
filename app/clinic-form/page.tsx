@@ -13,7 +13,6 @@ const ClinicFormPage = () =>{
     return(
         <div>
     <Dialog open >
-      <form>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle>Adicionar Clinica</DialogTitle>
@@ -23,7 +22,6 @@ const ClinicFormPage = () =>{
           </DialogHeader>
           <ClinicForm />
         </DialogContent>
-      </form>
     </Dialog>
 
         </div>

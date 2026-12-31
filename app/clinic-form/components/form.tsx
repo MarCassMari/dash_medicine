@@ -2,8 +2,9 @@
 import { createClinic } from "@/actions/create-clinic";
 import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
 import { Input } from "@/components/ui/input";
+import { clinicFormSchema } from "@/lib/clinic-schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -12,10 +13,6 @@ import { toast } from "sonner";
 
 import { z } from "zod";
 
-
-const clinicFormSchema = z.object({
-    name: z.string().trim().min(1,{message: "O nome obrigatório."})
-    });
 
 const onSubmit = async (data: z.infer<typeof clinicFormSchema>) => {
 try{
@@ -51,6 +48,7 @@ return(
         <FormControl>
           <Input {...field} />
           </FormControl>
+        <FormMessage />
       </FormItem>
     )} />
 

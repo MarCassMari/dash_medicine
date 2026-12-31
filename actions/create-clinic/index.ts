@@ -3,26 +3,23 @@
 import { db } from "@/db";
 import { clinicsTable, usersToClinicsTable } from "@/db/schema";
 import { auth } from "@/lib/auth";
+import { clinicFormSchema } from "@/lib/clinic-schema";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export const createClinic = async (name: string) => {
-    try {
-      const session = await auth.api.getSession({ headers: await headers() });
-      console.log('createClinic session:', session);
-      if (!session?.user) throw new Error('Unauthorized');
-  
-      const [clinic] = await db.insert(clinicsTable).values({ name }).returning();
-      console.log('created clinic:', clinic);
-  
-      await db.insert(usersToClinicsTable).values({
-        userId: session.user.id,
-        clinicId: clinic.id,
-      });
-  
-      redirect('/dashboard');
-    } catch (err) {
-      console.error('createClinic error:', err);
-      throw err;
-    }
-  };
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) throw new Error("Unauthorized");
+
+  const validated = clinicFormSchema.parse({ name });
+
+  await db.transaction(async (tx) => {
+    const [clinic] = await tx.insert(clinicsTable).values(validated).returning();
+    await tx.insert(usersToClinicsTable).values({
+      userId: session.user.id,
+      clinicId: clinic.id,
+    });
+  });
+
+  redirect("/dashboard");
+};
